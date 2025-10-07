@@ -1,0 +1,14 @@
+<svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo Background -->
+  <rect width="40" height="40" rx="8" fill="#2981E3"/>
+  
+  <!-- Letter L -->
+  <path d="M12 10h3v16h8v3H12V10z" fill="white"/>
+  
+  <!-- Letter Z -->
+  <path d="M21 10h8v3h-5v3h5v3h-5v4h5v3h-8V10z" fill="white"/>
+  
+  <!-- Text: Lei Zhang -->
+  <text x="48" y="16" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#1C1C1C">Lei Zhang</text>
+  <text x="48" y="30" font-family="Inter, sans-serif" font-weight="400" font-size="10" fill="#666666">Full-Stack Developer</text>
+</svg>
