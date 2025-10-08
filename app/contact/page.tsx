@@ -4,12 +4,7 @@ import React from "react";
 import Head from "next/head";
 import { ContactForm } from "@/components/sections/contact-form";
 import { Row, Col, Card, List, Typography, Space, Avatar } from "antd";
-import {
-  MailOutlined,
-  EnvironmentOutlined,
-  GithubOutlined,
-  LinkedinFilled,
-} from "@ant-design/icons";
+import { DynamicIcon, IconName } from "@/components/common/icons";
 
 export default function ContactPage() {
   const contactItems = [
@@ -18,29 +13,28 @@ export default function ContactPage() {
       title: "Email",
       description: "zhanglee666@gmail.com",
       href: "mailto:zhanglee666@gmail.com",
-      icon: <MailOutlined />,
+      icon: "email" as IconName,
     },
     {
       key: "linkedin",
       title: "LinkedIn",
       description: "linkedin.com/in/leizhang",
       href: "https://linkedin.com/in/leizhang",
-      icon: <LinkedinFilled />,
+      icon: "linkedin" as IconName,
     },
     {
       key: "github",
       title: "GitHub",
       description: "github.com/leizhang",
       href: "https://github.com/leizhang",
-      icon: <GithubOutlined />,
+      icon: "github" as IconName,
     },
-
     {
       key: "location",
       title: "Location",
       description: "Kirkland, WA",
       href: null as string | null,
-      icon: <EnvironmentOutlined />,
+      icon: "location" as IconName,
     },
   ];
 
@@ -88,13 +82,16 @@ export default function ContactPage() {
                       <List.Item>
                         <List.Item.Meta
                           avatar={
-                            <Avatar size={48} className="bg-primary-blue">
-                              {React.cloneElement(
-                                item.icon as React.ReactElement,
-                                {
-                                  style: { color: "#fff", fontSize: 22 },
-                                }
-                              )}
+                            <Avatar
+                              size={48}
+                              className="bg-white dark:bg-gray-700 shadow-lg flex items-center justify-center"
+                            >
+                              <DynamicIcon
+                                name={item.icon}
+                                size={24}
+                                colored={true}
+                                className="transition-transform duration-200 hover:scale-110"
+                              />
                             </Avatar>
                           }
                           title={
