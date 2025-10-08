@@ -1,60 +1,63 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
-import { Button } from '@/components/ui/buttons/button'
+import React, { useState } from "react";
+import { Button } from "@/components/ui/buttons/button";
 
 interface FormData {
-  name: string
-  email: string
-  subject: string
-  message: string
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
 }
 
 export function ContactForm() {
   const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
-  }
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus('idle')
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
 
     try {
       // For now, we'll simulate form submission
       // In a real app, you'd send this to an API endpoint
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
       // Reset form on success
-      setFormData({ name: '', email: '', subject: '', message: '' })
-      setSubmitStatus('success')
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setSubmitStatus("success");
     } catch {
-      setSubmitStatus('error')
+      setSubmitStatus("error");
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
-      <h2 className="text-2xl font-semibold text-text-primary dark:text-white mb-6">
-        Send me a message
-      </h2>
-      
+    <>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-text-primary dark:text-white mb-2">
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-text-primary dark:text-white mb-2"
+            >
               Name *
             </label>
             <input
@@ -68,9 +71,12 @@ export function ContactForm() {
               placeholder="Your full name"
             />
           </div>
-          
+
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-text-primary dark:text-white mb-2">
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-text-primary dark:text-white mb-2"
+            >
               Email *
             </label>
             <input
@@ -85,9 +91,12 @@ export function ContactForm() {
             />
           </div>
         </div>
-        
+
         <div>
-          <label htmlFor="subject" className="block text-sm font-medium text-text-primary dark:text-white mb-2">
+          <label
+            htmlFor="subject"
+            className="block text-sm font-medium text-text-primary dark:text-white mb-2"
+          >
             Subject *
           </label>
           <input
@@ -101,9 +110,12 @@ export function ContactForm() {
             placeholder="What's this about?"
           />
         </div>
-        
+
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-text-primary dark:text-white mb-2">
+          <label
+            htmlFor="message"
+            className="block text-sm font-medium text-text-primary dark:text-white mb-2"
+          >
             Message *
           </label>
           <textarea
@@ -117,23 +129,24 @@ export function ContactForm() {
             placeholder="Tell me about your project, question, or just say hello!"
           />
         </div>
-        
-        {submitStatus === 'success' && (
+
+        {submitStatus === "success" && (
           <div className="p-4 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 rounded-lg">
             <p className="text-green-800 dark:text-green-300">
               Thank you for your message! I&apos;ll get back to you soon.
             </p>
           </div>
         )}
-        
-        {submitStatus === 'error' && (
+
+        {submitStatus === "error" && (
           <div className="p-4 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700 rounded-lg">
             <p className="text-red-800 dark:text-red-300">
-              Sorry, there was an error sending your message. Please try again or email me directly.
+              Sorry, there was an error sending your message. Please try again
+              or email me directly.
             </p>
           </div>
         )}
-        
+
         <Button
           type="submit"
           variant="primary"
@@ -143,26 +156,44 @@ export function ContactForm() {
         >
           {isSubmitting ? (
             <>
-              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              <svg
+                className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                ></circle>
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
               </svg>
               Sending...
             </>
           ) : (
-            'Send Message'
+            "Send Message"
           )}
         </Button>
       </form>
-      
+
       <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
         <p className="text-text-secondary dark:text-gray-300 text-sm text-center">
-          Or email me directly at{' '}
-          <a href="mailto:zhanglee666@gmail.com" className="text-primary-blue hover:text-blue-700">
+          Or email me directly at{" "}
+          <a
+            href="mailto:zhanglee666@gmail.com"
+            className="text-primary-blue hover:text-blue-700"
+          >
             zhanglee666@gmail.com
           </a>
         </p>
       </div>
-    </div>
-  )
+    </>
+  );
 }
