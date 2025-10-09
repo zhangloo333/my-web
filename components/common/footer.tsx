@@ -64,7 +64,7 @@ export function Footer() {
                   Lei Zhang
                 </h3>
                 <p className="text-sm text-text-secondary dark:text-gray-300">
-                  Full-Stack Developer
+                  Software Engineer
                 </p>
               </div>
             </div>
