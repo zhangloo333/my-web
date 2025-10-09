@@ -70,12 +70,97 @@ export const LocationIcon: React.FC<IconProps> = ({
   </svg>
 );
 
+export const BriefcaseIcon: React.FC<IconProps> = ({
+  className = "",
+  size = 20,
+  colored = false,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill={colored ? "#0F172A" : "currentColor"}
+    className={className}
+  >
+    <path d="M10 2h4a2 2 0 012 2v2h3a1 1 0 011 1v11a2 2 0 01-2 2H6a2 2 0 01-2-2V7a1 1 0 011-1h3V4a2 2 0 012-2zm2 2h-2v2h2V4z" />
+  </svg>
+);
+
+export const ToolsIcon: React.FC<IconProps> = ({
+  className = "",
+  size = 20,
+  colored = false,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill={colored ? "#0F766E" : "currentColor"}
+    className={className}
+  >
+    <path d="M22 19l-7-7 2-2 7 7-2 2zM14 3a4 4 0 00-5.657 5.657l-6.364 6.364a2 2 0 102.828 2.828l6.364-6.364A4 4 0 0014 3z" />
+  </svg>
+);
+
+export const TargetIcon: React.FC<IconProps> = ({
+  className = "",
+  size = 20,
+  colored = false,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill={colored ? "#1D4ED8" : "currentColor"}
+    className={className}
+  >
+    <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 14a4 4 0 114-4 4 4 0 01-4 4zm0-2a2 2 0 112-2 2 2 0 01-2 2z" />
+  </svg>
+);
+
+export const FolderIcon: React.FC<IconProps> = ({
+  className = "",
+  size = 20,
+  colored = false,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill={colored ? "#7C3AED" : "currentColor"}
+    className={className}
+  >
+    <path d="M10 4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h6z" />
+  </svg>
+);
+
+export const EducationCapIcon: React.FC<IconProps> = ({
+  className = "",
+  size = 20,
+  colored = false,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill={colored ? "#DC2626" : "currentColor"}
+    className={className}
+  >
+    <path d="M12 3l10 5-10 5L2 8l10-5zm0 7l6 3v3l-6 3-6-3v-3l6-3z" />
+  </svg>
+);
+
 // Icon mapping for dynamic usage
 export const iconComponents = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,
   email: EmailIcon,
   location: LocationIcon,
+  briefcase: BriefcaseIcon,
+  tools: ToolsIcon,
+  target: TargetIcon,
+  folder: FolderIcon,
+  education: EducationCapIcon,
 } as const;
 
 export type IconName = keyof typeof iconComponents;
