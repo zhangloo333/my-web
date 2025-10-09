@@ -1,5 +1,16 @@
 import React from "react";
-import { SiReact, SiNodedotjs, SiGraphql, SiTypescript, SiNextdotjs, SiDocker, SiGo, SiKubernetes, SiAmazonwebservices, SiPython } from "react-icons/si";
+import {
+  SiReact,
+  SiNodedotjs,
+  SiGraphql,
+  SiTypescript,
+  SiNextdotjs,
+  SiDocker,
+  SiGo,
+  SiKubernetes,
+  SiAmazonwebservices,
+  SiPython,
+} from "react-icons/si";
 import { Button } from "@/components/ui/buttons/button";
 
 type Tech = {
@@ -14,7 +25,7 @@ type Tech = {
 
 // Convert hex color to rgba string with desired alpha for better visibility across browsers
 function hexToRgba(hex: string, alpha: number): string {
-  const normalized = hex.replace('#', '');
+  const normalized = hex.replace("#", "");
   if (normalized.length === 3) {
     const r = parseInt(normalized[0] + normalized[0], 16);
     const g = parseInt(normalized[1] + normalized[1], 16);
@@ -32,16 +43,89 @@ function hexToRgba(hex: string, alpha: number): string {
 }
 
 const technologies: Tech[] = [
-  { id: "react", icon: <SiReact className="text-[#61DAFB]" />, size: 28, orbitRadius: 160, durationSec: 14, orbitColor: "#61DAFB" },
-  { id: "next", icon: <SiNextdotjs className="text-black dark:text-white" />, size: 26, orbitRadius: 130, durationSec: 18, reverse: true, orbitColor: "#666666" },
-  { id: "ts", icon: <SiTypescript className="text-[#3178C6]" />, size: 24, orbitRadius: 110, durationSec: 12, orbitColor: "#3178C6" },
-  { id: "node", icon: <SiNodedotjs className="text-[#5FA04E]" />, size: 26, orbitRadius: 180, durationSec: 22, orbitColor: "#5FA04E" },
-  { id: "graphql", icon: <SiGraphql className="text-[#E10098]" />, size: 22, orbitRadius: 95, durationSec: 10, reverse: true, orbitColor: "#E10098" },
-  { id: "docker", icon: <SiDocker className="text-[#2496ED]" />, size: 26, orbitRadius: 200, durationSec: 26, orbitColor: "#2496ED" },
-  { id: "k8s", icon: <SiKubernetes className="text-[#326CE5]" />, size: 24, orbitRadius: 220, durationSec: 28, reverse: true, orbitColor: "#326CE5" },
-  { id: "aws", icon: <SiAmazonwebservices className="text-[#FF9900]" />, size: 22, orbitRadius: 150, durationSec: 20, orbitColor: "#FF9900" },
-  { id: "go", icon: <SiGo className="text-[#00ADD8]" />, size: 22, orbitRadius: 170, durationSec: 24, orbitColor: "#00ADD8" },
-  { id: "py", icon: <SiPython className="text-[#3776AB]" />, size: 20, orbitRadius: 125, durationSec: 16, orbitColor: "#3776AB" },
+  {
+    id: "react",
+    icon: <SiReact className="text-[#61DAFB]" />,
+    size: 28,
+    orbitRadius: 160,
+    durationSec: 14,
+    orbitColor: "#61DAFB",
+  },
+  {
+    id: "next",
+    icon: <SiNextdotjs className="text-black dark:text-white" />,
+    size: 26,
+    orbitRadius: 130,
+    durationSec: 18,
+    reverse: true,
+    orbitColor: "#666666",
+  },
+  {
+    id: "ts",
+    icon: <SiTypescript className="text-[#3178C6]" />,
+    size: 24,
+    orbitRadius: 110,
+    durationSec: 12,
+    orbitColor: "#3178C6",
+  },
+  {
+    id: "node",
+    icon: <SiNodedotjs className="text-[#5FA04E]" />,
+    size: 26,
+    orbitRadius: 180,
+    durationSec: 22,
+    orbitColor: "#5FA04E",
+  },
+  {
+    id: "graphql",
+    icon: <SiGraphql className="text-[#E10098]" />,
+    size: 22,
+    orbitRadius: 95,
+    durationSec: 10,
+    reverse: true,
+    orbitColor: "#E10098",
+  },
+  {
+    id: "docker",
+    icon: <SiDocker className="text-[#2496ED]" />,
+    size: 26,
+    orbitRadius: 200,
+    durationSec: 26,
+    orbitColor: "#2496ED",
+  },
+  {
+    id: "k8s",
+    icon: <SiKubernetes className="text-[#326CE5]" />,
+    size: 24,
+    orbitRadius: 220,
+    durationSec: 28,
+    reverse: true,
+    orbitColor: "#326CE5",
+  },
+  {
+    id: "aws",
+    icon: <SiAmazonwebservices className="text-[#FF9900]" />,
+    size: 22,
+    orbitRadius: 150,
+    durationSec: 20,
+    orbitColor: "#FF9900",
+  },
+  {
+    id: "go",
+    icon: <SiGo className="text-[#00ADD8]" />,
+    size: 22,
+    orbitRadius: 170,
+    durationSec: 24,
+    orbitColor: "#00ADD8",
+  },
+  {
+    id: "py",
+    icon: <SiPython className="text-[#3776AB]" />,
+    size: 20,
+    orbitRadius: 125,
+    durationSec: 16,
+    orbitColor: "#3776AB",
+  },
 ];
 
 function TechOrbit() {
@@ -71,17 +155,23 @@ function TechOrbit() {
                     className="planet-inner flex items-center justify-center rounded-full bg-white text-gray-800 shadow-md dark:bg-gray-800 dark:text-white"
                     style={{ width: tech.size, height: tech.size }}
                   >
-                    <span style={{ width: tech.size * 0.72, height: tech.size * 0.72 }} className="flex items-center justify-center">
+                    <span
+                      style={{
+                        width: tech.size * 0.72,
+                        height: tech.size * 0.72,
+                      }}
+                      className="flex items-center justify-center"
+                    >
                       {tech.icon}
                     </span>
                   </span>
                 </span>
               </div>
-              <span 
-                className="orbit-track" 
-                style={{ 
+              <span
+                className="orbit-track"
+                style={{
                   // Use rgba for clearer, consistent appearance across browsers
-                  borderColor: hexToRgba(tech.orbitColor, 0.45)
+                  borderColor: hexToRgba(tech.orbitColor, 0.45),
                 }}
               />
             </div>
@@ -124,7 +214,6 @@ export function Hero() {
                 className="btn-primary"
               >
                 View My Experience
-        
               </Button>
               <Button href="/contact" variant="secondary" size="large">
                 Get In Touch
@@ -139,7 +228,7 @@ export function Hero() {
             </div>
 
             {/* Quick Stats */}
-            <div className="flex flex-wrap gap-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+            {/* <div className="flex flex-wrap gap-8 pt-8 border-t border-gray-200 dark:border-gray-700">
               <div>
                 <div className="text-2xl font-bold text-primary-blue">9+</div>
                 <div className="text-sm text-text-secondary dark:text-gray-300">
@@ -158,7 +247,7 @@ export function Hero() {
                   Technologies
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Profile with Orbiting Tech Planets */}
@@ -166,14 +255,14 @@ export function Hero() {
             <div className="relative" style={{ width: 580, height: 580 }}>
               {/* Central avatar as the sun */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div 
+                <div
                   className="relative rounded-full p-[3px] bg-gradient-to-br from-primary-blue to-primary-purple"
                   style={{ width: 130, height: 130 }}
                 >
                   <div className="w-full h-full rounded-full overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                    <img 
-                      src="/images/lei-avatar.jpeg" 
-                      alt="Lei Zhang" 
+                    <img
+                      src="/images/lei-avatar.jpeg"
+                      alt="Lei Zhang"
                       className="w-full h-full object-cover rounded-full"
                     />
                   </div>
