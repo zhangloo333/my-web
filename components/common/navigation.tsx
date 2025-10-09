@@ -1,24 +1,24 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { Logo } from '@/components/ui/logo'
-import { ThemeToggle } from '@/components/ui/theme-toggle'
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Logo } from "@/components/ui/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
-  { name: 'Experience', href: '/experience' },
-  { name: 'Skills', href: '/skills' },
-  { name: 'Projects', href: '/projects' },
-  { name: 'Resume', href: '/resume' },
-  { name: 'Contact', href: '/contact' },
-]
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  // { name: 'Experience', href: '/experience' },
+  { name: "Skills", href: "/skills" },
+  { name: "Projects", href: "/projects" },
+  { name: "Resume", href: "/resume" },
+  { name: "Contact", href: "/contact" },
+];
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false)
-  const pathname = usePathname()
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <nav className="sticky top-0 z-50 bg-background-light dark:bg-background-dark shadow-nav">
@@ -37,8 +37,8 @@ export function Navigation() {
                 href={item.href}
                 className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                   pathname === item.href
-                    ? 'text-primary-blue border-b-2 border-primary-blue'
-                    : 'text-text-secondary hover:text-text-primary dark:text-gray-300 dark:hover:text-white'
+                    ? "text-primary-blue border-b-2 border-primary-blue"
+                    : "text-text-secondary hover:text-text-primary dark:text-gray-300 dark:hover:text-white"
                 }`}
               >
                 {item.name}
@@ -92,8 +92,8 @@ export function Navigation() {
                   href={item.href}
                   className={`px-3 py-2 text-base font-medium rounded-md transition-colors duration-200 ${
                     pathname === item.href
-                      ? 'text-primary-blue bg-blue-50 dark:bg-blue-900/20'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
+                      ? "text-primary-blue bg-blue-50 dark:bg-blue-900/20"
+                      : "text-text-secondary hover:text-text-primary hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800"
                   }`}
                   onClick={() => setIsOpen(false)}
                 >
@@ -105,5 +105,5 @@ export function Navigation() {
         )}
       </div>
     </nav>
-  )
+  );
 }
