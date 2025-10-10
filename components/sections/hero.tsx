@@ -197,16 +197,19 @@ export function Hero() {
                 Software Engineer
               </h2>
               <p className="text-lg text-text-secondary dark:text-gray-300 mt-6 max-w-2xl">
-                I am an experienced software engineer with over 10 years of
-                expertise in building scalable web and data applications, system
-                design, and infrastructure architecture. Passionate about
-                innovation and user experience, I deliver high-quality products
-                that solve real-world problems and delight users.
+                I am an experienced software engineer with over{" "}
+                <span className="text-2xl font-bold text-primary-blue">
+                  10+
+                </span>{" "}
+                years of expertise in building scalable web and data
+                applications, system design, and infrastructure architecture.
+                Passionate about innovation and user experience, I deliver high-
+                quality products that solve real-world problems and delight users.
               </p>
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-8 mt-24">
               <Button
                 href="/experience"
                 variant="primary"
