@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/buttons/button";
+import { notification } from "antd";
 
 interface FormData {
   name: string;
@@ -11,6 +12,7 @@ interface FormData {
 }
 
 export function ContactForm() {
+  const [api, contextHolder] = notification.useNotification();
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -18,9 +20,6 @@ export function ContactForm() {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -32,18 +31,44 @@ export function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setSubmitStatus("idle");
 
     try {
-      // For now, we'll simulate form submission
-      // In a real app, you'd send this to an API endpoint
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send email");
+      }
 
       // Reset form on success
       setFormData({ name: "", email: "", subject: "", message: "" });
-      setSubmitStatus("success");
-    } catch {
-      setSubmitStatus("error");
+      
+      // Show success notification
+      api.success({
+        message: "Message Sent Successfully!",
+        description: "Thank you for your message! I'll get back to you soon.",
+        placement: "topRight",
+        duration: 4.5,
+        showProgress: true,
+        pauseOnHover: true,
+      });
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      
+      // Show error notification
+      api.error({
+        message: "Failed to Send Message",
+        description: "Please try again or email me directly at zhanglee666@gmail.com",
+        placement: "topRight",
+        duration: 4.5,
+        showProgress: true,
+        pauseOnHover: true,
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -51,6 +76,7 @@ export function ContactForm() {
 
   return (
     <>
+      {contextHolder}
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -129,23 +155,6 @@ export function ContactForm() {
             placeholder="Tell me about your project, question, or just say hello!"
           />
         </div>
-
-        {submitStatus === "success" && (
-          <div className="p-4 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 rounded-lg">
-            <p className="text-green-800 dark:text-green-300">
-              Thank you for your message! I&apos;ll get back to you soon.
-            </p>
-          </div>
-        )}
-
-        {submitStatus === "error" && (
-          <div className="p-4 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700 rounded-lg">
-            <p className="text-red-800 dark:text-red-300">
-              Sorry, there was an error sending your message. Please try again
-              or email me directly.
-            </p>
-          </div>
-        )}
 
         <Button
           type="submit"
