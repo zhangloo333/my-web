@@ -110,7 +110,6 @@ export async function POST(request: NextRequest) {
       to: process.env.RESEND_TO_EMAIL || 'zhanglee666@gmail.com',
       subject: `Contact Form: ${subject}`,
       html: htmlContent,
-      replyTo: email, // Allow replying directly to the sender
     });
 
     // Send auto-reply to the sender (confirmation email)
