@@ -210,14 +210,14 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-8 mt-24">
-              <Button
+              {/* <Button
                 href="/experience"
                 variant="primary"
                 size="large"
                 className="btn-primary"
               >
                 View My Experience
-              </Button>
+              </Button> */}
               <Button href="/contact" variant="secondary" size="large">
                 Get In Touch
                 <svg
