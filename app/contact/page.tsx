@@ -4,40 +4,11 @@ import React from "react";
 import Head from "next/head";
 import { ContactForm } from "@/components/sections/contact-form";
 import { Row, Col, Card, List, Typography, Space, Avatar } from "antd";
-import { DynamicIcon, IconName } from "@/components/common/icons";
+import { DynamicIcon } from "@/components/common/icons";
+import { contactItems } from "@/content/site-data";
+import { EmailLink } from "@/components/common/email-link";
 
 export default function ContactPage() {
-  const contactItems = [
-    {
-      key: "email",
-      title: "Email",
-      description: "zhanglee666@gmail.com",
-      href: "mailto:zhanglee666@gmail.com",
-      icon: "email" as IconName,
-    },
-    {
-      key: "linkedin",
-      title: "LinkedIn",
-      description: "linkedin.com/in/leizhang",
-      href: "https://linkedin.com/in/leizhang",
-      icon: "linkedin" as IconName,
-    },
-    {
-      key: "github",
-      title: "GitHub",
-      description: "github.com/leizhang",
-      href: "https://github.com/leizhang",
-      icon: "github" as IconName,
-    },
-    {
-      key: "location",
-      title: "Location",
-      description: "Kirkland, WA",
-      href: null as string | null,
-      icon: "location" as IconName,
-    },
-  ];
-
   const { Title, Paragraph, Link: TextLink } = Typography as any;
 
   return (
@@ -100,7 +71,9 @@ export default function ContactPage() {
                             </span>
                           }
                           description={
-                            item.href ? (
+                            item.key === "email" ? (
+                              <EmailLink className="text-primary-blue hover:text-blue-700" />
+                            ) : item.href ? (
                               <a
                                 href={item.href}
                                 target={
